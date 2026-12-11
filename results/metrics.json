@@ -1,0 +1,1387 @@
+{
+  "dataset": {
+    "name": "UCI Bike Sharing Dataset (hour.csv)",
+    "url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+    "target": "cnt = bikes rented in that hour",
+    "first_hour": "2011-01-01 00:00:00",
+    "last_hour": "2012-12-31 23:00:00",
+    "hours_in_source": 17379,
+    "hours_missing_in_source": 165,
+    "total_rentals": 3292679,
+    "mean_rentals_per_hour_2012": 234.6663613464621
+  },
+  "task": {
+    "description": "at 23:00 every day, forecast the 24 hours of the next day",
+    "horizon_hours": 24,
+    "refit_every_days": 28,
+    "train_window_days": 365,
+    "features": [
+      "horizon",
+      "hr",
+      "weekday",
+      "mnth",
+      "holiday",
+      "workingday",
+      "hr_sin",
+      "hr_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "cnt_last",
+      "cnt_24h_ago",
+      "cnt_168h_ago",
+      "roll24_mean",
+      "roll168_mean",
+      "target_yesterday",
+      "target_last_week"
+    ],
+    "leakage_rule": "features use only information available at the forecast origin; weather is excluded because the weather of the next 24 hours is not known at 23:00"
+  },
+  "split": {
+    "train_start": "2011-01-01 00:00:00",
+    "train_end": "2011-12-31 23:00:00",
+    "test_start": "2012-01-01 00:00:00",
+    "test_end": "2012-12-31 23:00:00",
+    "test_origins": 366,
+    "test_hours_scored": 8734,
+    "test_hours_skipped_missing_actual": 50,
+    "validation_start": "2011-10-03 00:00:00",
+    "validation_end": "2011-12-31 23:00:00"
+  },
+  "metrics_overall": {
+    "naive": {
+      "mae": 176.29320332468947,
+      "rmse": 241.4886940567685,
+      "wape": 0.751250423423107,
+      "smape": 1.0026569052150893
+    },
+    "snaive_daily": {
+      "mae": 76.67207526968232,
+      "rmse": 128.37355775743794,
+      "wape": 0.3267280185781866,
+      "smape": 0.44060748496577
+    },
+    "snaive_weekly": {
+      "mae": 60.973788363586856,
+      "rmse": 104.77563362620388,
+      "wape": 0.25983182256601733,
+      "smape": 0.35387606741361427
+    },
+    "ridge": {
+      "mae": 57.07901846074189,
+      "rmse": 91.90807474185499,
+      "wape": 0.2432347701359304,
+      "smape": 0.3768391864474763
+    },
+    "gbm": {
+      "mae": 53.847403754467855,
+      "rmse": 87.73110692931478,
+      "wape": 0.22946366682256342,
+      "smape": 0.3268329067733081
+    }
+  },
+  "wape_improvement_vs_snaive_daily_pct": {
+    "naive": -129.93143553843436,
+    "snaive_daily": 0.0,
+    "snaive_weekly": 20.474581979004935,
+    "ridge": 25.554358271932575,
+    "gbm": 29.769210543646007
+  },
+  "wape_improvement_vs_snaive_weekly_pct": {
+    "naive": -189.12948999240902,
+    "snaive_daily": -25.7459595793631,
+    "snaive_weekly": 0.0,
+    "ridge": 6.387613444026863,
+    "gbm": 11.6876198779455
+  },
+  "mae_improvement_vs_snaive_weekly_pct": {
+    "naive": -189.12948999240896,
+    "snaive_daily": -25.7459595793631,
+    "snaive_weekly": 0.0,
+    "ridge": 6.387613444026863,
+    "gbm": 11.68761987794551
+  },
+  "best_model_by_wape": "gbm",
+  "prediction_intervals": {
+    "level": 0.8,
+    "method": "multiplicative band: forecast times the 10th and 90th percentile of the recent actual/forecast ratio, per horizon; recalibrated at every refit from the previous 180 days of realised errors, starting from the validation window",
+    "calibration_days": 180,
+    "seed_validation_hours": 2131,
+    "test_coverage": {
+      "ridge": {
+        "coverage": 0.794481337302496,
+        "mean_width": 208.3012106652323,
+        "hours_scored": 8734
+      },
+      "gbm": {
+        "coverage": 0.8124570643462331,
+        "mean_width": 212.0017648017594,
+        "hours_scored": 8734
+      }
+    },
+    "coverage_by_horizon": [
+      {
+        "model": "ridge",
+        "horizon": 1,
+        "coverage": 0.7698630136986301,
+        "mean_width": 61.53604474757483
+      },
+      {
+        "model": "ridge",
+        "horizon": 2,
+        "coverage": 0.771978021978022,
+        "mean_width": 54.1324292188957
+      },
+      {
+        "model": "ridge",
+        "horizon": 3,
+        "coverage": 0.7575757575757576,
+        "mean_width": 46.23126127288143
+      },
+      {
+        "model": "ridge",
+        "horizon": 4,
+        "coverage": 0.7549295774647887,
+        "mean_width": 35.037990659145585
+      },
+      {
+        "model": "ridge",
+        "horizon": 5,
+        "coverage": 0.7277777777777777,
+        "mean_width": 24.860157329135998
+      },
+      {
+        "model": "ridge",
+        "horizon": 6,
+        "coverage": 0.7967032967032966,
+        "mean_width": 33.558415770739025
+      },
+      {
+        "model": "ridge",
+        "horizon": 7,
+        "coverage": 0.8159340659340659,
+        "mean_width": 120.33271701497058
+      },
+      {
+        "model": "ridge",
+        "horizon": 8,
+        "coverage": 0.804945054945055,
+        "mean_width": 311.1830393716049
+      },
+      {
+        "model": "ridge",
+        "horizon": 9,
+        "coverage": 0.8131868131868132,
+        "mean_width": 451.02575604077526
+      },
+      {
+        "model": "ridge",
+        "horizon": 10,
+        "coverage": 0.804945054945055,
+        "mean_width": 168.89982189367714
+      },
+      {
+        "model": "ridge",
+        "horizon": 11,
+        "coverage": 0.8021978021978022,
+        "mean_width": 144.64180537249584
+      },
+      {
+        "model": "ridge",
+        "horizon": 12,
+        "coverage": 0.8269230769230769,
+        "mean_width": 203.217390425872
+      },
+      {
+        "model": "ridge",
+        "horizon": 13,
+        "coverage": 0.8159340659340659,
+        "mean_width": 265.80171000858434
+      },
+      {
+        "model": "ridge",
+        "horizon": 14,
+        "coverage": 0.810958904109589,
+        "mean_width": 278.69758145150547
+      },
+      {
+        "model": "ridge",
+        "horizon": 15,
+        "coverage": 0.8246575342465754,
+        "mean_width": 284.38355119992934
+      },
+      {
+        "model": "ridge",
+        "horizon": 16,
+        "coverage": 0.8246575342465754,
+        "mean_width": 290.6275195004883
+      },
+      {
+        "model": "ridge",
+        "horizon": 17,
+        "coverage": 0.8054794520547945,
+        "mean_width": 306.758176966017
+      },
+      {
+        "model": "ridge",
+        "horizon": 18,
+        "coverage": 0.7890410958904109,
+        "mean_width": 513.9363198390072
+      },
+      {
+        "model": "ridge",
+        "horizon": 19,
+        "coverage": 0.7863013698630137,
+        "mean_width": 463.4189656857527
+      },
+      {
+        "model": "ridge",
+        "horizon": 20,
+        "coverage": 0.7780821917808219,
+        "mean_width": 307.92733170964493
+      },
+      {
+        "model": "ridge",
+        "horizon": 21,
+        "coverage": 0.7972602739726027,
+        "mean_width": 231.65928409492162
+      },
+      {
+        "model": "ridge",
+        "horizon": 22,
+        "coverage": 0.7972602739726027,
+        "mean_width": 168.48025460190428
+      },
+      {
+        "model": "ridge",
+        "horizon": 23,
+        "coverage": 0.8027397260273973,
+        "mean_width": 133.51069950119953
+      },
+      {
+        "model": "ridge",
+        "horizon": 24,
+        "coverage": 0.7863013698630137,
+        "mean_width": 90.88892769598799
+      },
+      {
+        "model": "gbm",
+        "horizon": 1,
+        "coverage": 0.8027397260273973,
+        "mean_width": 72.39198178317214
+      },
+      {
+        "model": "gbm",
+        "horizon": 2,
+        "coverage": 0.7967032967032966,
+        "mean_width": 63.71878100099456
+      },
+      {
+        "model": "gbm",
+        "horizon": 3,
+        "coverage": 0.7961432506887053,
+        "mean_width": 65.38239696581559
+      },
+      {
+        "model": "gbm",
+        "horizon": 4,
+        "coverage": 0.7859154929577464,
+        "mean_width": 32.54353437670661
+      },
+      {
+        "model": "gbm",
+        "horizon": 5,
+        "coverage": 0.7638888888888888,
+        "mean_width": 20.923739470588263
+      },
+      {
+        "model": "gbm",
+        "horizon": 6,
+        "coverage": 0.8241758241758241,
+        "mean_width": 36.626938053493056
+      },
+      {
+        "model": "gbm",
+        "horizon": 7,
+        "coverage": 0.804945054945055,
+        "mean_width": 107.28052545904167
+      },
+      {
+        "model": "gbm",
+        "horizon": 8,
+        "coverage": 0.7994505494505495,
+        "mean_width": 233.95431787966632
+      },
+      {
+        "model": "gbm",
+        "horizon": 9,
+        "coverage": 0.7967032967032966,
+        "mean_width": 318.66896935518395
+      },
+      {
+        "model": "gbm",
+        "horizon": 10,
+        "coverage": 0.7994505494505495,
+        "mean_width": 171.89116038088542
+      },
+      {
+        "model": "gbm",
+        "horizon": 11,
+        "coverage": 0.8159340659340659,
+        "mean_width": 149.87477363105168
+      },
+      {
+        "model": "gbm",
+        "horizon": 12,
+        "coverage": 0.8269230769230769,
+        "mean_width": 205.2058381126632
+      },
+      {
+        "model": "gbm",
+        "horizon": 13,
+        "coverage": 0.8461538461538461,
+        "mean_width": 273.5392392132796
+      },
+      {
+        "model": "gbm",
+        "horizon": 14,
+        "coverage": 0.8493150684931506,
+        "mean_width": 281.75160603406385
+      },
+      {
+        "model": "gbm",
+        "horizon": 15,
+        "coverage": 0.8438356164383561,
+        "mean_width": 267.58631091635993
+      },
+      {
+        "model": "gbm",
+        "horizon": 16,
+        "coverage": 0.852054794520548,
+        "mean_width": 300.5869125884246
+      },
+      {
+        "model": "gbm",
+        "horizon": 17,
+        "coverage": 0.8547945205479452,
+        "mean_width": 356.15742047719414
+      },
+      {
+        "model": "gbm",
+        "horizon": 18,
+        "coverage": 0.8136986301369863,
+        "mean_width": 577.3033854132997
+      },
+      {
+        "model": "gbm",
+        "horizon": 19,
+        "coverage": 0.8136986301369863,
+        "mean_width": 527.6199290823555
+      },
+      {
+        "model": "gbm",
+        "horizon": 20,
+        "coverage": 0.8136986301369863,
+        "mean_width": 330.8261315588833
+      },
+      {
+        "model": "gbm",
+        "horizon": 21,
+        "coverage": 0.810958904109589,
+        "mean_width": 253.17918389758967
+      },
+      {
+        "model": "gbm",
+        "horizon": 22,
+        "coverage": 0.8,
+        "mean_width": 185.57836267960502
+      },
+      {
+        "model": "gbm",
+        "horizon": 23,
+        "coverage": 0.8,
+        "mean_width": 146.3183771709167
+      },
+      {
+        "model": "gbm",
+        "horizon": 24,
+        "coverage": 0.7863013698630137,
+        "mean_width": 99.84359040754549
+      }
+    ]
+  },
+  "metrics_by_horizon": [
+    {
+      "horizon": 1,
+      "model": "naive",
+      "mae": 43.942465753424656
+    },
+    {
+      "horizon": 1,
+      "model": "snaive_daily",
+      "mae": 33.49307663828212
+    },
+    {
+      "horizon": 1,
+      "model": "snaive_weekly",
+      "mae": 23.178008145131432
+    },
+    {
+      "horizon": 1,
+      "model": "ridge",
+      "mae": 19.907355826051433
+    },
+    {
+      "horizon": 1,
+      "model": "gbm",
+      "mae": 21.06083691026964
+    },
+    {
+      "horizon": 2,
+      "model": "naive",
+      "mae": 67.3543956043956
+    },
+    {
+      "horizon": 2,
+      "model": "snaive_daily",
+      "mae": 28.18822393822394
+    },
+    {
+      "horizon": 2,
+      "model": "snaive_weekly",
+      "mae": 15.846302346302346
+    },
+    {
+      "horizon": 2,
+      "model": "ridge",
+      "mae": 16.477418413933314
+    },
+    {
+      "horizon": 2,
+      "model": "gbm",
+      "mae": 14.611856921984897
+    },
+    {
+      "horizon": 3,
+      "model": "naive",
+      "mae": 80.37741046831955
+    },
+    {
+      "horizon": 3,
+      "model": "snaive_daily",
+      "mae": 22.315575906484998
+    },
+    {
+      "horizon": 3,
+      "model": "snaive_weekly",
+      "mae": 11.23866428411883
+    },
+    {
+      "horizon": 3,
+      "model": "ridge",
+      "mae": 14.141533153935036
+    },
+    {
+      "horizon": 3,
+      "model": "gbm",
+      "mae": 10.284022967712069
+    },
+    {
+      "horizon": 4,
+      "model": "naive",
+      "mae": 95.02253521126761
+    },
+    {
+      "horizon": 4,
+      "model": "snaive_daily",
+      "mae": 11.125618576322802
+    },
+    {
+      "horizon": 4,
+      "model": "snaive_weekly",
+      "mae": 6.273848496383708
+    },
+    {
+      "horizon": 4,
+      "model": "ridge",
+      "mae": 11.213412858021854
+    },
+    {
+      "horizon": 4,
+      "model": "gbm",
+      "mae": 6.97968643645744
+    },
+    {
+      "horizon": 5,
+      "model": "naive",
+      "mae": 99.98611111111111
+    },
+    {
+      "horizon": 5,
+      "model": "snaive_daily",
+      "mae": 3.9614864864864865
+    },
+    {
+      "horizon": 5,
+      "model": "snaive_weekly",
+      "mae": 3.609159159159159
+    },
+    {
+      "horizon": 5,
+      "model": "ridge",
+      "mae": 10.217236805324283
+    },
+    {
+      "horizon": 5,
+      "model": "gbm",
+      "mae": 4.393693797188541
+    },
+    {
+      "horizon": 6,
+      "model": "naive",
+      "mae": 81.61263736263736
+    },
+    {
+      "horizon": 6,
+      "model": "snaive_daily",
+      "mae": 10.372735372735374
+    },
+    {
+      "horizon": 6,
+      "model": "snaive_weekly",
+      "mae": 7.39003564003564
+    },
+    {
+      "horizon": 6,
+      "model": "ridge",
+      "mae": 10.816037189138392
+    },
+    {
+      "horizon": 6,
+      "model": "gbm",
+      "mae": 7.154990495911909
+    },
+    {
+      "horizon": 7,
+      "model": "naive",
+      "mae": 65.75274725274726
+    },
+    {
+      "horizon": 7,
+      "model": "snaive_daily",
+      "mae": 41.11204336204336
+    },
+    {
+      "horizon": 7,
+      "model": "snaive_weekly",
+      "mae": 24.034452034452034
+    },
+    {
+      "horizon": 7,
+      "model": "ridge",
+      "mae": 25.83034395541324
+    },
+    {
+      "horizon": 7,
+      "model": "gbm",
+      "mae": 22.110919960485905
+    },
+    {
+      "horizon": 8,
+      "model": "naive",
+      "mae": 213.6868131868132
+    },
+    {
+      "horizon": 8,
+      "model": "snaive_daily",
+      "mae": 125.54462429462428
+    },
+    {
+      "horizon": 8,
+      "model": "snaive_weekly",
+      "mae": 71.71280071280071
+    },
+    {
+      "horizon": 8,
+      "model": "ridge",
+      "mae": 80.82603240554238
+    },
+    {
+      "horizon": 8,
+      "model": "gbm",
+      "mae": 58.9106224263889
+    },
+    {
+      "horizon": 9,
+      "model": "naive",
+      "mae": 362.2554945054945
+    },
+    {
+      "horizon": 9,
+      "model": "snaive_daily",
+      "mae": 181.94698544698545
+    },
+    {
+      "horizon": 9,
+      "model": "snaive_weekly",
+      "mae": 97.9433471933472
+    },
+    {
+      "horizon": 9,
+      "model": "ridge",
+      "mae": 120.2983190448514
+    },
+    {
+      "horizon": 9,
+      "model": "gbm",
+      "mae": 92.42427240425616
+    },
+    {
+      "horizon": 10,
+      "model": "naive",
+      "mae": 169.47527472527472
+    },
+    {
+      "horizon": 10,
+      "model": "snaive_daily",
+      "mae": 61.63506088506088
+    },
+    {
+      "horizon": 10,
+      "model": "snaive_weekly",
+      "mae": 56.68213543213543
+    },
+    {
+      "horizon": 10,
+      "model": "ridge",
+      "mae": 49.13028253151332
+    },
+    {
+      "horizon": 10,
+      "model": "gbm",
+      "mae": 49.73419621363897
+    },
+    {
+      "horizon": 11,
+      "model": "naive",
+      "mae": 112.33791208791209
+    },
+    {
+      "horizon": 11,
+      "model": "snaive_daily",
+      "mae": 73.46599346599346
+    },
+    {
+      "horizon": 11,
+      "model": "snaive_weekly",
+      "mae": 48.26982476982477
+    },
+    {
+      "horizon": 11,
+      "model": "ridge",
+      "mae": 46.813136498036755
+    },
+    {
+      "horizon": 11,
+      "model": "gbm",
+      "mae": 41.93542828815066
+    },
+    {
+      "horizon": 12,
+      "model": "naive",
+      "mae": 155.31593406593407
+    },
+    {
+      "horizon": 12,
+      "model": "snaive_daily",
+      "mae": 93.3985743985744
+    },
+    {
+      "horizon": 12,
+      "model": "snaive_weekly",
+      "mae": 62.16795366795366
+    },
+    {
+      "horizon": 12,
+      "model": "ridge",
+      "mae": 59.8816399392414
+    },
+    {
+      "horizon": 12,
+      "model": "gbm",
+      "mae": 56.85742065323007
+    },
+    {
+      "horizon": 13,
+      "model": "naive",
+      "mae": 210.4368131868132
+    },
+    {
+      "horizon": 13,
+      "model": "snaive_daily",
+      "mae": 105.7102762102762
+    },
+    {
+      "horizon": 13,
+      "model": "snaive_weekly",
+      "mae": 81.12652212652212
+    },
+    {
+      "horizon": 13,
+      "model": "ridge",
+      "mae": 73.47972271239472
+    },
+    {
+      "horizon": 13,
+      "model": "gbm",
+      "mae": 72.90358492961794
+    },
+    {
+      "horizon": 14,
+      "model": "naive",
+      "mae": 211.1960755275824
+    },
+    {
+      "horizon": 14,
+      "model": "snaive_daily",
+      "mae": 111.99444650129581
+    },
+    {
+      "horizon": 14,
+      "model": "snaive_weekly",
+      "mae": 86.28759718622733
+    },
+    {
+      "horizon": 14,
+      "model": "ridge",
+      "mae": 76.69544640352206
+    },
+    {
+      "horizon": 14,
+      "model": "gbm",
+      "mae": 76.42735795320932
+    },
+    {
+      "horizon": 15,
+      "model": "naive",
+      "mae": 194.71388374676047
+    },
+    {
+      "horizon": 15,
+      "model": "snaive_daily",
+      "mae": 113.4231025546094
+    },
+    {
+      "horizon": 15,
+      "model": "snaive_weekly",
+      "mae": 86.29981488337653
+    },
+    {
+      "horizon": 15,
+      "model": "ridge",
+      "mae": 78.68971989425562
+    },
+    {
+      "horizon": 15,
+      "model": "gbm",
+      "mae": 73.915396589
+    },
+    {
+      "horizon": 16,
+      "model": "naive",
+      "mae": 208.0700481303221
+    },
+    {
+      "horizon": 16,
+      "model": "snaive_daily",
+      "mae": 108.69285449833396
+    },
+    {
+      "horizon": 16,
+      "model": "snaive_weekly",
+      "mae": 91.90929285449833
+    },
+    {
+      "horizon": 16,
+      "model": "ridge",
+      "mae": 80.51790882287614
+    },
+    {
+      "horizon": 16,
+      "model": "gbm",
+      "mae": 74.57818194264259
+    },
+    {
+      "horizon": 17,
+      "model": "naive",
+      "mae": 284.2042947056646
+    },
+    {
+      "horizon": 17,
+      "model": "snaive_daily",
+      "mae": 91.78452425027768
+    },
+    {
+      "horizon": 17,
+      "model": "snaive_weekly",
+      "mae": 101.54342835986672
+    },
+    {
+      "horizon": 17,
+      "model": "ridge",
+      "mae": 82.52485808070502
+    },
+    {
+      "horizon": 17,
+      "model": "gbm",
+      "mae": 88.95618310524662
+    },
+    {
+      "horizon": 18,
+      "model": "naive",
+      "mae": 468.007034431692
+    },
+    {
+      "horizon": 18,
+      "model": "snaive_daily",
+      "mae": 151.57482413920772
+    },
+    {
+      "horizon": 18,
+      "model": "snaive_weekly",
+      "mae": 143.873454276194
+    },
+    {
+      "horizon": 18,
+      "model": "ridge",
+      "mae": 129.78381162710613
+    },
+    {
+      "horizon": 18,
+      "model": "gbm",
+      "mae": 126.41302661989533
+    },
+    {
+      "horizon": 19,
+      "model": "naive",
+      "mae": 423.53854128100704
+    },
+    {
+      "horizon": 19,
+      "model": "snaive_daily",
+      "mae": 152.00348019252127
+    },
+    {
+      "horizon": 19,
+      "model": "snaive_weekly",
+      "mae": 131.81991854868565
+    },
+    {
+      "horizon": 19,
+      "model": "ridge",
+      "mae": 120.83993300453417
+    },
+    {
+      "horizon": 19,
+      "model": "gbm",
+      "mae": 118.56282938039608
+    },
+    {
+      "horizon": 20,
+      "model": "naive",
+      "mae": 283.34128100703447
+    },
+    {
+      "horizon": 20,
+      "model": "snaive_daily",
+      "mae": 99.6129581636431
+    },
+    {
+      "horizon": 20,
+      "model": "snaive_weekly",
+      "mae": 97.38282117734174
+    },
+    {
+      "horizon": 20,
+      "model": "ridge",
+      "mae": 81.75875533093456
+    },
+    {
+      "horizon": 20,
+      "model": "gbm",
+      "mae": 85.96308034528198
+    },
+    {
+      "horizon": 21,
+      "model": "naive",
+      "mae": 177.35497963717143
+    },
+    {
+      "horizon": 21,
+      "model": "snaive_daily",
+      "mae": 72.34024435394299
+    },
+    {
+      "horizon": 21,
+      "model": "snaive_weekly",
+      "mae": 71.8224361347649
+    },
+    {
+      "horizon": 21,
+      "model": "ridge",
+      "mae": 60.01276489815371
+    },
+    {
+      "horizon": 21,
+      "model": "gbm",
+      "mae": 64.66110385002105
+    },
+    {
+      "horizon": 22,
+      "model": "naive",
+      "mae": 111.8176231025546
+    },
+    {
+      "horizon": 22,
+      "model": "snaive_daily",
+      "mae": 58.08041466123659
+    },
+    {
+      "horizon": 22,
+      "model": "snaive_weekly",
+      "mae": 58.478489448352455
+    },
+    {
+      "horizon": 22,
+      "model": "ridge",
+      "mae": 48.35030930196905
+    },
+    {
+      "horizon": 22,
+      "model": "gbm",
+      "mae": 50.34569212280299
+    },
+    {
+      "horizon": 23,
+      "model": "naive",
+      "mae": 69.70529433543132
+    },
+    {
+      "horizon": 23,
+      "model": "snaive_daily",
+      "mae": 48.02162162162163
+    },
+    {
+      "horizon": 23,
+      "model": "snaive_weekly",
+      "mae": 47.19207700851536
+    },
+    {
+      "horizon": 23,
+      "model": "ridge",
+      "mae": 39.33053126796117
+    },
+    {
+      "horizon": 23,
+      "model": "gbm",
+      "mae": 41.38082832483834
+    },
+    {
+      "horizon": 24,
+      "model": "naive",
+      "mae": 37.327212143650506
+    },
+    {
+      "horizon": 24,
+      "model": "snaive_daily",
+      "mae": 37.327212143650506
+    },
+    {
+      "horizon": 24,
+      "model": "snaive_weekly",
+      "mae": 34.50255460940393
+    },
+    {
+      "horizon": 24,
+      "model": "ridge",
+      "mae": 30.1434997543777
+    },
+    {
+      "horizon": 24,
+      "model": "gbm",
+      "mae": 29.386023150692782
+    }
+  ],
+  "metrics_by_month": [
+    {
+      "month": "2012-01",
+      "model": "naive",
+      "wape": 0.7714690316712147
+    },
+    {
+      "month": "2012-01",
+      "model": "snaive_daily",
+      "wape": 0.41245451914330605
+    },
+    {
+      "month": "2012-01",
+      "model": "snaive_weekly",
+      "wape": 0.39407611841561235
+    },
+    {
+      "month": "2012-01",
+      "model": "ridge",
+      "wape": 0.33334727161032823
+    },
+    {
+      "month": "2012-01",
+      "model": "gbm",
+      "wape": 0.3023371106566187
+    },
+    {
+      "month": "2012-02",
+      "model": "naive",
+      "wape": 0.7741838525456431
+    },
+    {
+      "month": "2012-02",
+      "model": "snaive_daily",
+      "wape": 0.3972386243540146
+    },
+    {
+      "month": "2012-02",
+      "model": "snaive_weekly",
+      "wape": 0.309966355430156
+    },
+    {
+      "month": "2012-02",
+      "model": "ridge",
+      "wape": 0.3033794443132003
+    },
+    {
+      "month": "2012-02",
+      "model": "gbm",
+      "wape": 0.2542235665707502
+    },
+    {
+      "month": "2012-03",
+      "model": "naive",
+      "wape": 0.7888764215314632
+    },
+    {
+      "month": "2012-03",
+      "model": "snaive_daily",
+      "wape": 0.35408642911296434
+    },
+    {
+      "month": "2012-03",
+      "model": "snaive_weekly",
+      "wape": 0.29411978771796815
+    },
+    {
+      "month": "2012-03",
+      "model": "ridge",
+      "wape": 0.2733028236347332
+    },
+    {
+      "month": "2012-03",
+      "model": "gbm",
+      "wape": 0.28955657544467217
+    },
+    {
+      "month": "2012-04",
+      "model": "naive",
+      "wape": 0.7902986959316741
+    },
+    {
+      "month": "2012-04",
+      "model": "snaive_daily",
+      "wape": 0.3602431352741299
+    },
+    {
+      "month": "2012-04",
+      "model": "snaive_weekly",
+      "wape": 0.28546009734594546
+    },
+    {
+      "month": "2012-04",
+      "model": "ridge",
+      "wape": 0.2583419394289893
+    },
+    {
+      "month": "2012-04",
+      "model": "gbm",
+      "wape": 0.2779827624498187
+    },
+    {
+      "month": "2012-05",
+      "model": "naive",
+      "wape": 0.7444362188241901
+    },
+    {
+      "month": "2012-05",
+      "model": "snaive_daily",
+      "wape": 0.29404947285119853
+    },
+    {
+      "month": "2012-05",
+      "model": "snaive_weekly",
+      "wape": 0.21552600005105557
+    },
+    {
+      "month": "2012-05",
+      "model": "ridge",
+      "wape": 0.2146298032340637
+    },
+    {
+      "month": "2012-05",
+      "model": "gbm",
+      "wape": 0.20075817518692307
+    },
+    {
+      "month": "2012-06",
+      "model": "naive",
+      "wape": 0.7293990040920968
+    },
+    {
+      "month": "2012-06",
+      "model": "snaive_daily",
+      "wape": 0.2964305083074496
+    },
+    {
+      "month": "2012-06",
+      "model": "snaive_weekly",
+      "wape": 0.20662623872208252
+    },
+    {
+      "month": "2012-06",
+      "model": "ridge",
+      "wape": 0.20832489344364005
+    },
+    {
+      "month": "2012-06",
+      "model": "gbm",
+      "wape": 0.2263094207384946
+    },
+    {
+      "month": "2012-07",
+      "model": "naive",
+      "wape": 0.6929673341289838
+    },
+    {
+      "month": "2012-07",
+      "model": "snaive_daily",
+      "wape": 0.3157995550251219
+    },
+    {
+      "month": "2012-07",
+      "model": "snaive_weekly",
+      "wape": 0.23461374117785735
+    },
+    {
+      "month": "2012-07",
+      "model": "ridge",
+      "wape": 0.2267956303012395
+    },
+    {
+      "month": "2012-07",
+      "model": "gbm",
+      "wape": 0.19212110704007046
+    },
+    {
+      "month": "2012-08",
+      "model": "naive",
+      "wape": 0.7236215810501485
+    },
+    {
+      "month": "2012-08",
+      "model": "snaive_daily",
+      "wape": 0.25954881749905595
+    },
+    {
+      "month": "2012-08",
+      "model": "snaive_weekly",
+      "wape": 0.14644084231922164
+    },
+    {
+      "month": "2012-08",
+      "model": "ridge",
+      "wape": 0.16836047690088526
+    },
+    {
+      "month": "2012-08",
+      "model": "gbm",
+      "wape": 0.1508216156471527
+    },
+    {
+      "month": "2012-09",
+      "model": "naive",
+      "wape": 0.7607664258622977
+    },
+    {
+      "month": "2012-09",
+      "model": "snaive_daily",
+      "wape": 0.2965553842423355
+    },
+    {
+      "month": "2012-09",
+      "model": "snaive_weekly",
+      "wape": 0.2034194525398837
+    },
+    {
+      "month": "2012-09",
+      "model": "ridge",
+      "wape": 0.21226417031038403
+    },
+    {
+      "month": "2012-09",
+      "model": "gbm",
+      "wape": 0.23031371745593593
+    },
+    {
+      "month": "2012-10",
+      "model": "naive",
+      "wape": 0.7551402268035156
+    },
+    {
+      "month": "2012-10",
+      "model": "snaive_daily",
+      "wape": 0.35141849721840773
+    },
+    {
+      "month": "2012-10",
+      "model": "snaive_weekly",
+      "wape": 0.23889942215136717
+    },
+    {
+      "month": "2012-10",
+      "model": "ridge",
+      "wape": 0.2284801141490262
+    },
+    {
+      "month": "2012-10",
+      "model": "gbm",
+      "wape": 0.22217866979936482
+    },
+    {
+      "month": "2012-11",
+      "model": "naive",
+      "wape": 0.7569171513912907
+    },
+    {
+      "month": "2012-11",
+      "model": "snaive_daily",
+      "wape": 0.3315188911596709
+    },
+    {
+      "month": "2012-11",
+      "model": "snaive_weekly",
+      "wape": 0.39627264821809705
+    },
+    {
+      "month": "2012-11",
+      "model": "ridge",
+      "wape": 0.31492538049688634
+    },
+    {
+      "month": "2012-11",
+      "model": "gbm",
+      "wape": 0.24175671607501892
+    },
+    {
+      "month": "2012-12",
+      "model": "naive",
+      "wape": 0.7715680647951306
+    },
+    {
+      "month": "2012-12",
+      "model": "snaive_daily",
+      "wape": 0.3608351587949528
+    },
+    {
+      "month": "2012-12",
+      "model": "snaive_weekly",
+      "wape": 0.39169691139977203
+    },
+    {
+      "month": "2012-12",
+      "model": "ridge",
+      "wape": 0.310644596408651
+    },
+    {
+      "month": "2012-12",
+      "model": "gbm",
+      "wape": 0.24688828488243342
+    }
+  ],
+  "ridge_coefficients": [
+    {
+      "feature": "target_last_week",
+      "standardised_coefficient": 77.28317087437054
+    },
+    {
+      "feature": "target_yesterday",
+      "standardised_coefficient": 37.518773436584354
+    },
+    {
+      "feature": "cnt_last",
+      "standardised_coefficient": 18.21772522005684
+    },
+    {
+      "feature": "roll24_mean",
+      "standardised_coefficient": 7.310342751876677
+    },
+    {
+      "feature": "workingday",
+      "standardised_coefficient": 2.4542461309990493
+    },
+    {
+      "feature": "hr",
+      "standardised_coefficient": 1.9531439612989088
+    },
+    {
+      "feature": "horizon",
+      "standardised_coefficient": 0.07138704394256609
+    },
+    {
+      "feature": "weekday_cos",
+      "standardised_coefficient": -0.11821719806522064
+    },
+    {
+      "feature": "weekday",
+      "standardised_coefficient": -0.3531038464401772
+    },
+    {
+      "feature": "cnt_24h_ago",
+      "standardised_coefficient": -0.7307659624186958
+    },
+    {
+      "feature": "holiday",
+      "standardised_coefficient": -1.2394005121296603
+    },
+    {
+      "feature": "mnth",
+      "standardised_coefficient": -1.367733154548923
+    },
+    {
+      "feature": "roll168_mean",
+      "standardised_coefficient": -1.787988559266149
+    },
+    {
+      "feature": "weekday_sin",
+      "standardised_coefficient": -2.907678153178725
+    },
+    {
+      "feature": "hr_sin",
+      "standardised_coefficient": -7.338275736383144
+    },
+    {
+      "feature": "hr_cos",
+      "standardised_coefficient": -8.157942074717042
+    },
+    {
+      "feature": "cnt_168h_ago",
+      "standardised_coefficient": -17.142694388115988
+    }
+  ],
+  "runtime_seconds": 66.5
+}
